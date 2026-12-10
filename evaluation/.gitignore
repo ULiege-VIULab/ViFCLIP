@@ -1,0 +1,10 @@
+/data/
+/results/
+/logs/
+*.ckpt
+*.pth
+*.pt
+*.safetensors
+/models/
+__pycache__/
+*.py[cod]

@@ -1,0 +1,69 @@
+# --- Python ---
+__pycache__/
+*.py[cod]
+*.egg-info/
+.ipynb_checkpoints/
+
+# --- environments (kept on scratch, never in git) ---
+envs/
+miniforge3/
+*.sif
+.agents/
+.codex/
+.vscode/
+
+# --- datasets / annotations / media (large; live under $VL_DATA_DIR) ---
+data/
+datasets/
+videos_images/
+*.mp4
+*.webm
+*.mkv
+*.avi
+*.sqlite.db
+
+# --- model checkpoints / pretrained weights ---
+checkpoints/
+*.pth
+*.pt
+*.ckpt
+*.safetensors
+
+# --- experiment outputs / logs / results ---
+# training writes run dirs (logs/, ckpt_*.pth, config.json, %j.out) next to the
+# config; keep config.py + run.sh, ignore everything a run produces
+pretrain/*/logs/
+pretrain/**/ckpt_*.pth
+pretrain/**/eval_res*.json
+pretrain/**/config.json
+pretrain/**/code/
+*.out
+*.err
+logs/
+# repo-local log dir: Slurm .out/.err + per-run train.log land here (scripts/
+# env.sh VL_LOG_DIR, scripts/*.sbatch #SBATCH --output). Keep the dir, not its
+# contents.
+/log/*
+wandb/
+core.*
+
+# results/ IS versioned (small json/md = the evidence for reproduction claims),
+# but not bulky dumps
+results/**/*.pkl
+results/**/*.npy
+results/**/*.csv
+
+# --- scratch / tmp ---
+scratch/
+tmp/
+.DS_Store
+
+# site-specific settings (paths, micromamba location)
+scripts/*.local.sh
+
+# default locations of scripts/env.sh when VL_* are not set
+/data/
+/runs/
+/pretrained/
+/.venv/
+/.venv-eval/

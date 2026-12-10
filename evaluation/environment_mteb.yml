@@ -1,0 +1,12 @@
+# UVRB / MTEB evaluation environment: the native libraries only (Python and ffmpeg for video decoding).
+# The Python packages are installed afterwards from requirements_mteb.txt, which holds the exact versions:
+#   micromamba create -f evaluation/environment_mteb.yml        (or: bash scripts/setup_env.sh eval)
+#   micromamba activate mteb
+#   python -m pip install -r evaluation/requirements_mteb.txt
+name: mteb
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - ffmpeg=9.0
+  - pip

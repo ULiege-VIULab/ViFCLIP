@@ -1,0 +1,11 @@
+# Training / fine-tuning environment (Python + pip packages). The pip section installs requirements.txt, which holds
+# the exact versions of the paper environment. Create it with:  bash scripts/setup_env.sh        (run from anywhere)
+# or by hand, from the repository root:                         conda env create -f environment.yml -p <prefix>
+name: vifclip
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - pip
+  - pip:
+      - -r requirements.txt
